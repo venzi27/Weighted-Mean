@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weighted Mean Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .formula {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .formula-explanation {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .n-input-container {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .n-input-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        input {
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+
+        .btn-secondary {
+            background: #64748b;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .result {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #10b981;
+        }
+
+        .result h3 {
+            margin-bottom: 0.5rem;
+            color: #047857;
+        }
+
+        .calculation {
+            font-family: 'Courier New', monospace;
+            background: #e2e8f0;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        .error {
+            color: #dc2626;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .input-row {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+            
+            .n-input-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Weighted Mean Calculator</h1>
+            <p class="subtitle">Calculate weighted averages using the formula: wm = ∑fw/n</p>
+        </header>
+
+        <div class="content">
+            <div class="formula">
+                wm = ∑(f × w) ÷ n
+            </div>
+
+            <div class="formula-explanation">
+                <strong>Where:</strong><br>
+                • f = values<br>
+                • w = weights<br>
+                • n = total observations (user input)<br>
+                • ∑fw = sum of (value × weight) for all observations
+            </div>
+
+            <div class="n-input-container">
+                <h3>Enter Total Observations (n)</h3>
+                <div class="n-input-group">
+                    <input type="number" id="n-value" placeholder="Enter value for n" step="any" min="1" value="1">
+                    <button class="btn-secondary" onclick="updateN()">Set n</button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <h3>Enter Values and Weights</h3>
+                <div id="inputRows">
+                    <div class="input-row">
+                        <input type="number" placeholder="Value (f)" class="value-input" step="any">
+                        <input type="number" placeholder="Weight (w)" class="weight-input" step="any">
+                        <button class="btn-danger" onclick="removeRow(this)">Remove</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="btn-secondary" onclick="addRow()">Add Row</button>
+                <button class="btn-primary" onclick="calculate()">Calculate</button>
+                <button class="btn-danger" onclick="clearAll()">Clear All</button>
+            </div>
+
+            <div id="result" class="result" style="display: none;">
+                <h3>Result</h3>
+                <div id="calculation" class="calculation"></div>
+                <p><strong>Weighted Mean:</strong> <span id="weightedMean"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let n = 1;
+
+        function updateN() {
+            const nInput = document.getElementById('n-value');
+            const nValue = parseFloat(nInput.value);
+            
+            if (isNaN(nValue) || nValue <= 0) {
+                alert('Please enter a valid positive number for n');
+                nInput.style.borderColor = '#ef4444';
+                return;
+            }
+            
+            nInput.style.borderColor = '#e2e8f0';
+            n = nValue;
+            alert(`n set to ${n}`);
+        }
+
+        function addRow() {
+            const inputRows = document.getElementById('inputRows');
+            const newRow = document.createElement('div');
+            newRow.className = 'input-row';
+            newRow.innerHTML = `
+                <input type="number" placeholder="Value (f)" class="value-input" step="any">
+                <input type="number" placeholder="Weight (w)" class="weight-input" step="any">
+                <button class="btn-danger" onclick="removeRow(this)">Remove</button>
+            `;
+            inputRows.appendChild(newRow);
+        }
+
+        function removeRow(button) {
+            const row = button.parentElement;
+            if (document.querySelectorAll('.input-row').length > 1) {
+                row.remove();
+            }
+        }
+
+        function clearAll() {
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => input.value = '');
+            document.getElementById('n-value').value = '1';
+            n = 1;
+            document.getElementById('result').style.display = 'none';
+        }
+
+        function calculate() {
+            const valueInputs = document.querySelectorAll('.value-input');
+            const weightInputs = document.querySelectorAll('.weight-input');
+            
+            let sumFW = 0;
+            let calculationSteps = [];
+            let hasError = false;
+
+            // Validate inputs and calculate
+            for (let i = 0; i < valueInputs.length; i++) {
+                const value = parseFloat(valueInputs[i].value);
+                const weight = parseFloat(weightInputs[i].value);
+
+                // Skip empty rows but don't mark as error
+                if (valueInputs[i].value.trim() === '' && weightInputs[i].value.trim() === '') {
+                    continue;
+                }
+
+                if (isNaN(value) || isNaN(weight)) {
+                    valueInputs[i].style.borderColor = '#ef4444';
+                    weightInputs[i].style.borderColor = '#ef4444';
+                    hasError = true;
+                    continue;
+                }
+
+                valueInputs[i].style.borderColor = '#e2e8f0';
+                weightInputs[i].style.borderColor = '#e2e8f0';
+
+                const fw = value * weight;
+                sumFW += fw;
+                calculationSteps.push(`(${value} × ${weight}) = ${fw.toFixed(2)}`);
+            }
+
+            if (hasError) {
+                alert('Please enter valid numbers in all fields');
+                return;
+            }
+
+            if (n <= 0) {
+                alert('n must be a positive number. Please set n first.');
+                return;
+            }
+
+            const weightedMean = sumFW / n;
+            
+            // Display results
+            document.getElementById('calculation').innerHTML = `
+                ∑(f × w) = ${calculationSteps.join(' + ')} = ${sumFW.toFixed(2)}<br>
+                n = ${n}<br>
+                wm = ${sumFW.toFixed(2)} ÷ ${n} = ${weightedMean.toFixed(4)}
+            `;
+            
+            document.getElementById('weightedMean').textContent = weightedMean.toFixed(4);
+            document.getElementById('result').style.display = 'block';
+        }
+
+        // Add event listeners for Enter key
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                calculate();
+            }
+        });
+
+        // Initialize with 3 rows
+        addRow();
+        addRow();
+    </script>
+</body>
+</html>
